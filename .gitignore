@@ -1,0 +1,44 @@
+#
+# 生成文件（脚本输出）
+#
+*.reg
+*log*
+
+#
+# 编辑器 / IDE 配置及临时文件
+#
+.zcode
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docstates
+*.swp
+*.swo
+*~
+
+#
+# Windows 系统文件
+#
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+#
+# 其他操作系统元数据（macOS / Linux 跨平台兼容）
+#
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+#
+# 临时文件
+#
+*.tmp
+*.temp
+~$*
+*~$*
