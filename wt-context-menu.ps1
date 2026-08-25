@@ -367,6 +367,21 @@ if (Test-Path $settingsPath) {
         $settings   = $jsonText | ConvertFrom-Json
         $wtProfiles = @(($settings.profiles.list) | Where-Object { -not $_.hidden })
 
+        # 过滤已卸载应用商店应用（Appx）的残留动态 Profile
+        # Appx 动态 Profile 的 source 即包 FamilyName（Publisher.Name_Hash），
+        # 应用卸载后 settings.json 中的条目会残留但已失效，wt.exe -p 无法打开
+        $validProfiles = [System.Collections.ArrayList]::new()
+        foreach ($p in $wtProfiles) {
+            $src = [string]$p.source
+            if ($src -match '^[A-Za-z0-9.]+\.[A-Za-z0-9.]+_[a-z0-9]+$' -and
+                -not (Test-Path (Join-Path $env:LOCALAPPDATA "Packages\$src"))) {
+                Write-Status "  ⊘ 跳过失效 Profile（来源应用已卸载）: $([string]$p.name)" 'DarkYellow'
+                continue
+            }
+            [void]$validProfiles.Add($p)
+        }
+        $wtProfiles = @($validProfiles)
+
         Write-Status "  ✓ 找到 $($wtProfiles.Count) 个可见 Profile" 'Green'
     }
     catch {
